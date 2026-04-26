@@ -1,17 +1,83 @@
 ---
+import CompareTable from "../components/utils/CompareTable";
+import ContactMeSection from "../components/utils/ContactMeSection";
+import FooterSection from "../components/utils/FooterSection";
+import HeaderSection from "../components/utils/HeaderSecction";
+import PricingCards from "../components/utils/PricingCards";
+import ProblemSection from "../components/utils/ProblemSection";
+import RecomendationsSection from "../components/utils/RecomendationSection";
+import TestimonialsSection from "../components/utils/TestimonialsSection";
+import '../styles/global.css';
 
+const title = "Hook CRM | El Centro de Comando para PYMES y Autónomos";
+const description = "Optimiza tu negocio con Hook CRM. Gestión de citas, inventarios y clientes en una sola plataforma diseñada para gestores independientes y PYMES.";
+const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://hookcrm.vercel.app");
+const ogImage = "/logo.png";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<html lang="es"> <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.png" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(ogImage, Astro.url)} />
+
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonicalURL} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content={new URL(ogImage, Astro.url)} />
+
+    <script type="application/ld+json" is:inline>
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Hook CRM",
+        "operatingSystem": "WINDOWS, macOS, Android, iOS",
+        "applicationCategory": "BusinessApplication",
+        "description": "Solución integral de CRM para PYMES y autónomos.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.9",
+          "reviewCount": "120"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <a href="#main-content" class="sr-only focus:not-sr-only p-4 bg-white text-black absolute z-50">
+      Saltar al contenido
+    </a>
+
+    <div class="min-h-screen bg-white">
+      <HeaderSection client:load /> <main id="main-content">
+        <ProblemSection />
+        <RecomendationsSection />
+        
+        <PricingCards client:visible />
+        <CompareTable client:visible />
+        <TestimonialsSection client:visible />
+        
+        <ContactMeSection client:visible />
+      </main>
+
+      <FooterSection />
+    </div>
+  </body>
 </html>
