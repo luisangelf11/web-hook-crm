@@ -7,7 +7,7 @@ export default function HeaderSection() {
         <div className="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <img
-              src="/src/assets/logo-transparent.png"
+              src="/logo.png"
               alt="Hook CRM Logo"
               className="h-12 w-0 sm:w-auto"
             />

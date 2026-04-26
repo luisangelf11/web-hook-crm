@@ -11,7 +11,7 @@ export default defineConfig({
     plugins: [tailwindcss()],
     resolve: {
       alias: {
-        '@': path.resolve('./src'),
+        '@': new URL('./src/', import.meta.url).pathname,
       },
     },
   },
